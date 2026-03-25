@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Zamlha Bakery & Café — Phuentsholing, Bhutan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&family=Playfair+Display:ital,wght@1,400;1,700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:    #f5ede0;
+      --warm:     #e8d5b7;
+      --espresso: #2b1a0e;
+      --coffee:   #5c3d1e;
+      --caramel:  #c47d2b;
+      --gold:     #d4a84b;
+      --sage:     #7a8c6e;
+      --rose:     #c97b6b;
+      --text:     #2b1a0e;
+      --muted:    #7a6452;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      font-family: 'DM Mono', monospace;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ─── Custom Cursor ─── */
+    .cursor {
+      position: fixed; top: 0; left: 0; width: 12px; height: 12px;
+      background: var(--caramel); border-radius: 50%; pointer-events: none;
+      z-index: 9999; transform: translate(-50%,-50%);
+      transition: width .2s, height .2s, background .2s;
+      mix-blend-mode: multiply;
+    }
+    .cursor.big { width: 40px; height: 40px; background: var(--gold); opacity: .5; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 3rem;
+      background: transparent;
+      transition: background .4s, padding .4s;
+    }
+    nav.scrolled {
+      background: rgba(245,237,224,.95);
+      backdrop-filter: blur(10px);
+      padding: 1rem 3rem;
+      box-shadow: 0 2px 20px rgba(43,26,14,.08);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600; letter-spacing: .05em;
+      color: var(--espresso); text-decoration: none;
+    }
+    .nav-logo span { color: var(--caramel); font-style: italic; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--coffee); text-decoration: none;
+      position: relative; padding-bottom: 3px;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 1px; background: var(--caramel);
+      transition: width .3s;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+      background: var(--espresso); color: var(--cream);
+      border: none; padding: .6rem 1.4rem; cursor: none;
+      transition: background .3s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--caramel); transform: translateY(-1px); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 4rem 4rem 5rem;
+      background: var(--cream);
+      position: relative; z-index: 2;
+    }
+    .hero-tag {
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .8rem;
+      opacity: 0; animation: fadeUp .8s .2s forwards;
+    }
+    .hero-tag::before {
+      content: ''; display: block; width: 30px; height: 1px;
+      background: var(--caramel);
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--espresso);
+      opacity: 0; animation: fadeUp .8s .4s forwards;
+    }
+    .hero-title em {
+      font-style: italic; color: var(--caramel);
+      display: block;
+    }
+    .hero-sub {
+      font-size: .75rem; letter-spacing: .08em; line-height: 1.9;
+      color: var(--muted); max-width: 360px;
+      margin-top: 1.8rem;
+      opacity: 0; animation: fadeUp .8s .6s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem; align-items: center;
+      opacity: 0; animation: fadeUp .8s .8s forwards;
+    }
+    .btn-primary {
+      background: var(--espresso); color: var(--cream);
+      padding: .9rem 2rem; font-family: 'DM Mono', monospace;
+      font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+      border: none; cursor: none; text-decoration: none;
+      display: inline-block;
+      transition: background .3s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--caramel); transform: translateY(-2px); }
+    .btn-ghost {
+      color: var(--coffee); font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase; text-decoration: none;
+      border-bottom: 1px solid currentColor; padding-bottom: 2px;
+      transition: color .3s;
+    }
+    .btn-ghost:hover { color: var(--caramel); }
+    .hero-badge {
+      position: absolute; bottom: 3rem; left: 5rem;
+      font-size: .65rem; letter-spacing: .1em; color: var(--muted);
+      display: flex; align-items: center; gap: .6rem;
+      opacity: 0; animation: fadeUp .8s 1s forwards;
+    }
+    .badge-stars { color: var(--gold); letter-spacing: .05em; }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      background: var(--espresso);
+    }
+    .hero-img-grid {
+      position: absolute; inset: 0;
+      display: grid; grid-template-rows: 1fr 1fr;
+    }
+    .hero-img-top, .hero-img-bot {
+      overflow: hidden; position: relative;
+    }
+    .hero-img-top { border-bottom: 2px solid var(--cream); }
+    .hero-img-top img, .hero-img-bot img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(.25) contrast(1.05);
+      transition: transform 8s ease;
+    }
+    #hero:hover .hero-img-top img,
+    #hero:hover .hero-img-bot img { transform: scale(1.04); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(43,26,14,.35) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-stat {
+      position: absolute; bottom: 3rem; right: 3rem;
+      text-align: right; color: var(--cream);
+      opacity: 0; animation: fadeUp .8s 1.2s forwards;
+    }
+    .hero-stat .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; line-height: 1;
+    }
+    .hero-stat .label { font-size: .6rem; letter-spacing: .2em; text-transform: uppercase; opacity: .7; }
+
+    /* scrolling ticker */
+    .ticker {
+      background: var(--espresso); color: var(--cream);
+      padding: .8rem 0; overflow: hidden; white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-block;
+      animation: ticker 25s linear infinite;
+    }
+    .ticker-inner span {
+      font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+      padding: 0 3rem;
+    }
+    .ticker-inner span.dot { color: var(--gold); padding: 0; }
+
+    /* ─── ABOUT ─── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+    .about-img {
+      position: relative; overflow: hidden;
+      background: var(--warm);
+    }
+    .about-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(.15) brightness(.95);
+    }
+    .about-img-label {
+      position: absolute; top: 2rem; left: 2rem;
+      font-size: .6rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--cream); background: var(--espresso);
+      padding: .4rem .8rem;
+    }
+    .about-content {
+      padding: 6rem 5rem;
+      display: flex; flex-direction: column; justify-content: center;
+      background: var(--warm);
+      position: relative;
+    }
+    .section-tag {
+      font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--caramel); margin-bottom: 1rem;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .section-tag::before {
+      content: ''; width: 25px; height: 1px; background: var(--caramel);
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300; line-height: 1.15;
+      color: var(--espresso); margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--caramel); }
+    .section-body {
+      font-size: .75rem; line-height: 2; color: var(--muted);
+      max-width: 420px; margin-bottom: 2rem;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; margin-top: 1rem;
+      border-top: 1px solid rgba(43,26,14,.15); padding-top: 2rem;
+    }
+    .stat-box .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; font-weight: 300; color: var(--caramel);
+    }
+    .stat-box .lbl {
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--muted); margin-top: .2rem;
+    }
+    .deco-stripe {
+      position: absolute; right: 0; top: 0; bottom: 0; width: 4px;
+      background: repeating-linear-gradient(
+        to bottom, var(--caramel) 0px, var(--caramel) 8px,
+        transparent 8px, transparent 16px
+      );
+    }
+
+    /* ─── MENU ─── */
+    #menu {
+      padding: 7rem 5rem;
+      background: var(--cream);
+    }
+    .menu-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 3.5rem;
+    }
+    .menu-tabs {
+      display: flex; gap: .5rem; list-style: none;
+    }
+    .menu-tabs li {
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      padding: .5rem 1.2rem; cursor: none;
+      border: 1px solid transparent;
+      transition: all .3s; color: var(--muted);
+    }
+    .menu-tabs li.active, .menu-tabs li:hover {
+      border-color: var(--espresso); color: var(--espresso);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    .menu-card {
+      background: var(--warm);
+      padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: transform .3s;
+    }
+    .menu-card:hover { transform: translateY(-4px); z-index: 2; }
+    .menu-card::before {
+      content: ''; position: absolute; top: 0; left: 0;
+      width: 100%; height: 3px; background: var(--caramel);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s;
+    }
+    .menu-card:hover::before { transform: scaleX(1); }
+    .card-icon {
+      font-size: 2rem; margin-bottom: 1rem; display: block;
+    }
+    .card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; color: var(--espresso);
+      margin-bottom: .4rem;
+    }
+    .card-desc {
+      font-size: .68rem; line-height: 1.8; color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .card-price {
+      font-size: .7rem; letter-spacing: .1em; color: var(--caramel);
+      font-weight: 400;
+    }
+    .card-tag {
+      position: absolute; top: 1rem; right: 1rem;
+      font-size: .55rem; letter-spacing: .15em; text-transform: uppercase;
+      background: var(--espresso); color: var(--cream);
+      padding: .25rem .6rem;
+    }
+
+    /* ─── SPECIALS BANNER ─── */
+    .special-banner {
+      background: var(--espresso);
+      display: grid; grid-template-columns: 1fr 2fr 1fr;
+      align-items: center;
+      padding: 4rem 5rem; gap: 3rem;
+    }
+    .special-left .eyebrow {
+      font-size: .6rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem;
+    }
+    .special-left .big {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-style: italic; color: var(--cream); line-height: 1.1;
+    }
+    .special-center {
+      text-align: center; border-left: 1px solid rgba(255,255,255,.1);
+      border-right: 1px solid rgba(255,255,255,.1);
+      padding: 0 3rem;
+    }
+    .special-center p {
+      font-size: .72rem; line-height: 2; color: rgba(245,237,224,.7);
+    }
+    .special-right { text-align: right; }
+    .special-right .time-box {
+      display: inline-block;
+      border: 1px solid rgba(212,168,75,.4);
+      padding: 1.5rem 2rem; text-align: center;
+    }
+    .time-box .time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem; color: var(--gold); display: block; line-height: 1;
+    }
+    .time-box .days {
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(245,237,224,.5); margin-top: .4rem;
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 7rem 5rem;
+      background: var(--warm);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 280px 280px;
+      gap: 4px; margin-top: 3rem;
+    }
+    .g-item {
+      overflow: hidden; position: relative; background: var(--espresso);
+    }
+    .g-item:first-child { grid-row: 1 / 3; }
+    .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: sepia(.1) contrast(1.05);
+      transition: transform .6s ease, filter .6s ease;
+    }
+    .g-item:hover img { transform: scale(1.08); filter: sepia(0) contrast(1.1); }
+    .g-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(43,26,14,.6) 0%, transparent 50%);
+      opacity: 0; transition: opacity .4s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .g-item:hover .g-overlay { opacity: 1; }
+    .g-label {
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--cream);
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #reviews {
+      padding: 7rem 5rem; background: var(--cream);
+      text-align: center;
+    }
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .review-card {
+      background: var(--warm); padding: 2.5rem 2rem;
+      text-align: left; position: relative;
+    }
+    .review-card::before {
+      content: '"';
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 6rem; line-height: .8;
+      color: var(--caramel); opacity: .2;
+      position: absolute; top: 1rem; left: 1.5rem;
+    }
+    .review-text {
+      font-size: .73rem; line-height: 1.9; color: var(--muted);
+      margin-bottom: 1.5rem; position: relative; z-index: 1;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .reviewer-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--caramel); display: flex; align-items: center;
+      justify-content: center; font-size: .8rem; color: var(--cream);
+      flex-shrink: 0;
+    }
+    .reviewer-name {
+      font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+      color: var(--espresso);
+    }
+    .reviewer-loc { font-size: .6rem; letter-spacing: .1em; color: var(--muted); }
+    .stars-row { color: var(--gold); font-size: .8rem; margin-bottom: 1rem; }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      display: grid; grid-template-columns: 1fr 1fr;
+      background: var(--espresso);
+    }
+    .contact-info {
+      padding: 6rem 5rem; color: var(--cream);
+    }
+    .contact-info .section-tag { color: var(--gold); }
+    .contact-info .section-tag::before { background: var(--gold); }
+    .contact-info .section-title { color: var(--cream); }
+    .contact-info .section-title em { color: var(--gold); }
+    .contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item { display: flex; align-items: flex-start; gap: 1rem; }
+    .c-icon {
+      width: 36px; height: 36px; border: 1px solid rgba(212,168,75,.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0; color: var(--gold);
+    }
+    .c-label { font-size: .6rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(245,237,224,.5); margin-bottom: .3rem; }
+    .c-value { font-size: .8rem; color: var(--cream); line-height: 1.6; }
+    .social-row { margin-top: 2.5rem; display: flex; gap: 1rem; }
+    .soc-btn {
+      font-size: .65rem; letter-spacing: .12em; text-transform: uppercase;
+      border: 1px solid rgba(212,168,75,.3); color: var(--gold);
+      padding: .5rem 1.2rem; text-decoration: none;
+      transition: background .3s, color .3s;
+    }
+    .soc-btn:hover { background: var(--gold); color: var(--espresso); }
+
+    .contact-form {
+      padding: 6rem 5rem; background: rgba(0,0,0,.15);
+    }
+    .contact-form h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--cream); margin-bottom: 2rem; font-weight: 300;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block; font-size: .6rem; letter-spacing: .15em;
+      text-transform: uppercase; color: rgba(245,237,224,.5); margin-bottom: .5rem;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(212,168,75,.2); color: var(--cream);
+      padding: .8rem 1rem; font-family: 'DM Mono', monospace; font-size: .75rem;
+      outline: none; transition: border-color .3s; cursor: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { height: 100px; resize: none; }
+    .form-group select option { background: var(--espresso); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .submit-btn {
+      width: 100%; background: var(--caramel); color: var(--cream);
+      border: none; padding: 1rem; cursor: none;
+      font-family: 'DM Mono', monospace; font-size: .7rem;
+      letter-spacing: .15em; text-transform: uppercase;
+      transition: background .3s; margin-top: .5rem;
+    }
+    .submit-btn:hover { background: var(--gold); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1a0e06;
+      padding: 2rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      color: rgba(245,237,224,.3);
+      font-size: .6rem; letter-spacing: .1em;
+    }
+    footer .logo-f {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; color: var(--gold); font-weight: 300;
+    }
+    footer .logo-f span { font-style: italic; }
+
+    /* ─── MAP STRIP ─── */
+    .map-strip {
+      height: 300px; background: var(--espresso);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .map-placeholder {
+      width: 100%; height: 100%; position: relative;
+      background: linear-gradient(135deg, #1a0e06 0%, #2b1a0e 50%, #3d2912 100%);
+    }
+    .map-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(196,125,43,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,125,43,.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .map-pin {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -60%);
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .pin-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--caramel);
+      box-shadow: 0 0 0 6px rgba(196,125,43,.2), 0 0 0 12px rgba(196,125,43,.1);
+      animation: pulse 2s infinite;
+    }
+    .pin-line { width: 2px; height: 20px; background: var(--caramel); }
+    .pin-label {
+      font-size: .65rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--cream); background: var(--espresso);
+      padding: .4rem .8rem; margin-top: .5rem; border: 1px solid var(--caramel);
+      white-space: nowrap;
+    }
+    .map-caption {
+      position: absolute; bottom: 1.5rem; left: 50%;
+      transform: translateX(-50%);
+      font-size: .6rem; letter-spacing: .15em; text-transform: uppercase;
+      color: rgba(245,237,224,.3);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(196,125,43,.2), 0 0 0 12px rgba(196,125,43,.1); }
+      50%       { box-shadow: 0 0 0 10px rgba(196,125,43,.15), 0 0 0 20px rgba(196,125,43,.05); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 900px) {
+      #hero, #about, #contact { grid-template-columns: 1fr; }
+      .hero-right { height: 50vh; }
+      .hero-left { padding: 7rem 2rem 3rem; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      #menu, #gallery, #reviews, #contact .contact-info, #contact .contact-form { padding: 4rem 1.5rem; }
+      .menu-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .g-item:first-child { grid-row: auto; }
+      .special-banner { grid-template-columns: 1fr; padding: 3rem 1.5rem; text-align: center; }
+      .special-center { border: none; padding: 1.5rem 0; }
+      .special-right { text-align: center; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .about-content { padding: 4rem 2rem; }
+      .menu-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cursor -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">Zamlha <span>Bakery</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">Our Story</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Visit Us</button>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Phuentsholing, Bhutan</div>
+      <h1 class="hero-title">
+        Baked with<br>
+        <em>Himalayan</em><br>
+        warmth
+      </h1>
+      <p class="hero-sub">Handcrafted breads, pastries, and artisan coffee nestled at the gateway of the Land of the Thunder Dragon.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Explore Menu</a>
+        <a href="#about" class="btn-ghost">Our Story →</a>
+      </div>
+      <div class="hero-badge">
+        <span class="badge-stars">★★★★★</span>
+        4.8 / 5 &nbsp;·&nbsp; Google Verified
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-grid">
+        <div class="hero-img-top">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80" alt="Artisan bread"/>
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-img-bot">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Café interior"/>
+          <div class="hero-overlay"></div>
+        </div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">2019</div>
+        <div class="label">Est. in Bhutan</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>Fresh Baked Daily</span><span class="dot">✦</span>
+      <span>Artisan Pizzas</span><span class="dot">✦</span>
+      <span>Himalayan Coffee</span><span class="dot">✦</span>
+      <span>Sourdough Loaves</span><span class="dot">✦</span>
+      <span>Bhutanese Flavors</span><span class="dot">✦</span>
+      <span>Phuentsholing's Finest</span><span class="dot">✦</span>
+      <span>Fresh Baked Daily</span><span class="dot">✦</span>
+      <span>Artisan Pizzas</span><span class="dot">✦</span>
+      <span>Himalayan Coffee</span><span class="dot">✦</span>
+      <span>Sourdough Loaves</span><span class="dot">✦</span>
+      <span>Bhutanese Flavors</span><span class="dot">✦</span>
+      <span>Phuentsholing's Finest</span><span class="dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-img reveal">
+      <img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?w=800&q=80" alt="Baker at work"/>
+      <div class="about-img-label">Est. Phuentsholing</div>
+    </div>
+    <div class="about-content reveal">
+      <div class="deco-stripe"></div>
+      <div class="section-tag">Our Story</div>
+      <h2 class="section-title">A Bhutanese <em>artisan</em> tradition</h2>
+      <p class="section-body">
+        Born in the vibrant border town of Phuentsholing, Zamlha Bakery & Café blends the warmth of Bhutanese hospitality with the timeless craft of artisan baking. Every loaf, every pastry, every cup of coffee is an act of devotion to quality and community.
+      </p>
+      <p class="section-body">
+        From fragrant sourdoughs baked at dawn to wood-fired pizzas bubbling at dusk, we believe great food tells a story — one of place, people, and the peaks that watch over us.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="num">4.8★</div>
+          <div class="lbl">Google Rating</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">15+</div>
+          <div class="lbl">Reviews</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">3-in-1</div>
+          <div class="lbl">Bakery·Café·Pizzeria</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="menu-header reveal">
+      <div>
+        <div class="section-tag">What We Offer</div>
+        <h2 class="section-title">Our <em>menu</em></h2>
+      </div>
+      <ul class="menu-tabs" id="tabs">
+        <li class="active" onclick="filterMenu('all',this)">All</li>
+        <li onclick="filterMenu('bakery',this)">Bakery</li>
+        <li onclick="filterMenu('café',this)">Café</li>
+        <li onclick="filterMenu('pizza',this)">Pizzeria</li>
+      </ul>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-card reveal" data-cat="bakery">
+        <span class="card-icon">🍞</span>
+        <span class="card-tag">Signature</span>
+        <div class="card-name">Sourdough Country Loaf</div>
+        <div class="card-desc">Slow-fermented for 24 hours, baked in a steam oven. A crackling crust with a tangy, open crumb.</div>
+        <div class="card-price">Nu. 180</div>
+      </div>
+      <div class="menu-card reveal" data-cat="café">
+        <span class="card-icon">☕</span>
+        <div class="card-name">Himalayan Pour-Over</div>
+        <div class="card-desc">Single-origin beans, freshly ground, brewed to order. Notes of cardamom and dark chocolate.</div>
+        <div class="card-price">Nu. 120</div>
+      </div>
+      <div class="menu-card reveal" data-cat="pizza">
+        <span class="card-icon">🍕</span>
+        <span class="card-tag">Popular</span>
+        <div class="card-name">Wood-Fired Margherita</div>
+        <div class="card-desc">San Marzano tomato, fresh mozzarella, basil. Our stone-baked base achieves perfect char.</div>
+        <div class="card-price">Nu. 380</div>
+      </div>
+      <div class="menu-card reveal" data-cat="bakery">
+        <span class="card-icon">🥐</span>
+        <div class="card-name">Butter Croissant</div>
+        <div class="card-desc">Laminated with 72 layers of French butter. Flaky, golden, unmistakably buttery.</div>
+        <div class="card-price">Nu. 90</div>
+      </div>
+      <div class="menu-card reveal" data-cat="café">
+        <span class="card-icon">🍰</span>
+        <span class="card-tag">New</span>
+        <div class="card-name">Kuzhampo Cake</div>
+        <div class="card-desc">A Bhutanese-inspired honey and walnut cake with cardamom cream — a taste of home.</div>
+        <div class="card-price">Nu. 150</div>
+      </div>
+      <div class="menu-card reveal" data-cat="pizza">
+        <span class="card-icon">🍕</span>
+        <div class="card-name">Ezay Spice Pizza</div>
+        <div class="card-desc">A bold Bhutanese twist — chili paste base, yak cheese, and caramelized onions.</div>
+        <div class="card-price">Nu. 420</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIALS BANNER -->
+  <div class="special-banner">
+    <div class="special-left">
+      <div class="eyebrow">Daily Special</div>
+      <div class="big">Morning<br>Ritual</div>
+    </div>
+    <div class="special-center">
+      <p>Start your morning with our house coffee and a fresh-baked croissant at a special price. Available every day while supplies last — because the best things go first.</p>
+    </div>
+    <div class="special-right">
+      <div class="time-box">
+        <span class="time">7–10</span>
+        <div class="days">AM · Daily</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;">
+      <div>
+        <div class="section-tag">Moments</div>
+        <h2 class="section-title">From our <em>kitchen</em></h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800&q=80" alt="Breads"/>
+        <div class="g-overlay"><span class="g-label">Morning Bake</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&q=80" alt="Coffee"/>
+        <div class="g-overlay"><span class="g-label">Pour Over</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2f?w=600&q=80" alt="Pastry"/>
+        <div class="g-overlay"><span class="g-label">Pastries</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Pizza"/>
+        <div class="g-overlay"><span class="g-label">Wood-Fired</span></div>
+      </div>
+      <div class="g-item reveal">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Café"/>
+        <div class="g-overlay"><span class="g-label">Our Café</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="reveal">
+      <div class="section-tag" style="justify-content:center;">What Guests Say</div>
+      <h2 class="section-title">Loved by <em>locals</em> & travellers</h2>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="stars-row">★★★★★</div>
+        <p class="review-text">The best coffee I've had in Bhutan, hands down. The croissant was perfectly layered and fresh. A real gem in Phuentsholing — we returned every morning of our trip.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Rinchen D.</div>
+            <div class="reviewer-loc">Thimphu, Bhutan</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars-row">★★★★★</div>
+        <p class="review-text">Zamlha's Ezay pizza is an absolute must-try. The fusion of Bhutanese spices on a crispy stone-baked base is inspired. Such a unique concept for this part of the world.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <div class="reviewer-name">Sonam W.</div>
+            <div class="reviewer-loc">Phuentsholing, Bhutan</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars-row">★★★★★</div>
+        <p class="review-text">Stumbled upon this place crossing from India. The sourdough loaf alone is worth a visit. Warm, welcoming atmosphere — exactly what you want after a long journey.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">P</div>
+          <div>
+            <div class="reviewer-name">Priya M.</div>
+            <div class="reviewer-loc">Kolkata, India</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <div class="map-strip">
+    <div class="map-placeholder">
+      <div class="map-grid"></div>
+      <div class="map-pin">
+        <div class="pin-dot"></div>
+        <div class="pin-line"></div>
+        <div class="pin-label">Zamlha Bakery · Phuentsholing</div>
+      </div>
+      <div class="map-caption">Near Park Hotel · Phuentsholing, Bhutan</div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-info reveal">
+      <div class="section-tag">Get in Touch</div>
+      <h2 class="section-title">Come visit <em>us</em></h2>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="c-icon">📍</div>
+          <div>
+            <div class="c-label">Address</div>
+            <div class="c-value">Near Park Hotel<br>Phuentsholing, Bhutan</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">📞</div>
+          <div>
+            <div class="c-label">Phone</div>
+            <div class="c-value">+975 17 37 66 26</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">🕐</div>
+          <div>
+            <div class="c-label">Opening Hours</div>
+            <div class="c-value">Mon–Sun: 7:00 AM – 10:30 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="c-icon">⭐</div>
+          <div>
+            <div class="c-label">Rating</div>
+            <div class="c-value">4.8 / 5 on Google Reviews</div>
+          </div>
+        </div>
+      </div>
+      <div class="social-row">
+        <a href="https://www.facebook.com/zamlha23/" target="_blank" class="soc-btn">Facebook</a>
+        <a href="tel:+97517376626" class="soc-btn">Call Now</a>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full name"/>
+        </div>
+        <div class="form-group">
+          <label>Phone / Email</label>
+          <input type="text" placeholder="Contact details"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <select>
+          <option>General Inquiry</option>
+          <option>Catering Order</option>
+          <option>Custom Cake</option>
+          <option>Feedback</option>
+          <option>Reservation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us how we can help you..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit(event)">Send Message →</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo-f">Zamlha <span>Bakery & Café</span></div>
+    <div>© 2025 Zamlha Bakery & Café · Phuentsholing, Bhutan</div>
+    <div>Crafted with ♥ in the Himalayas</div>
+  </footer>
+
+  <script>
+    // Cursor
+    const cursor = document.getElementById('cursor');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top  = e.clientY + 'px';
+    });
+    document.querySelectorAll('a, button, .menu-card, .g-item, .menu-tabs li').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+    });
+
+    // Navbar scroll
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 80);
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => obs.observe(r));
+
+    // Menu filter
+    function filterMenu(cat, el) {
+      document.querySelectorAll('#tabs li').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      document.querySelectorAll('.menu-card').forEach(c => {
+        c.style.display = (cat === 'all' || c.dataset.cat === cat) ? 'block' : 'none';
+      });
+    }
+
+    // Form submit
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target;
+      btn.textContent = 'Message Sent ✓';
+      btn.style.background = 'var(--sage)';
+      setTimeout(() => {
+        btn.textContent = 'Send Message →';
+        btn.style.background = '';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
